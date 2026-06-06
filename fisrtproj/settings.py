@@ -9,8 +9,19 @@ SESSION_CONFIGS = [
         num_demo_participants=3,
     ),
     dict(
-        name='survey', app_sequence=['survey', 'payment_info'], num_demo_participants=1
+        name='survey_new', 
+        app_sequence=['survey', 'payment_info'], 
+        num_demo_participants=1
     ),
+    dict(
+        name='Dictator', app_sequence=['dictator', 'payment_info'], num_demo_participants=3
+    ),
+    dict(
+        name='dictator_multi_round',
+        display_name="Dictator Game but 3 Players, 3 Rounds, Random Payoff",
+        app_sequence=['dictator_multi_round'],
+        num_demo_participants=3,
+),
 ]
 
 # if you set a property in SESSION_CONFIG_DEFAULTS, it will be inherited by all configs

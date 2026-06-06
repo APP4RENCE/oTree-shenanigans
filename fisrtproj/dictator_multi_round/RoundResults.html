@@ -1,0 +1,64 @@
+{{ block title }}RoundResults{{ endblock }}
+{{ block content }}
+
+<div class="card">
+    <div class="card-header bg-info">
+        <h3>Round Results</h3>
+    </div>
+    <div class="card-body">
+        
+        {% if was_punished %}
+            <div class="alert alert-danger">
+                <strong>Player 3 decided to punish the dictator!</strong><br>
+                All payoffs have been set to ZERO!
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <strong>No punishment occurred</strong>
+            </div>
+        {% endif %}
+        
+        <table class="table table-bordered mt-3">
+            <tr>
+                <th>Player</th>
+                <th>Role</th>
+                <th>Payoff</th>
+            </tr>
+            <tr>
+                <td>Player 1</td>
+                <td>Dictator</td>
+                <td>{{ dictator_payoff }}</td>
+            </tr>
+            <tr>
+                <td>Player 2</td>
+                <td>Receiver</td>
+                <td>{{ receiver_payoff }}</td>
+            </tr>
+            <tr>
+                <td>Player 3</td>
+                <td>Punisher</td>
+                <td>{{ punisher_payoff }}</td>
+            </tr>
+        </table>
+        
+        <hr>
+        
+        <p>
+            The dictator kept <strong>{{ dictator_kept }}</strong> for themselves.<br>
+            The dictator gave <strong>{{ offer }}</strong> to Player 2.
+        </p>
+        
+        {% if player.id_in_group == 1 %}
+            <p>You (Player 1 / Dictator) decided to keep <strong>{{ dictator_kept }}</strong>.</p>
+        {% elif player.id_in_group == 2 %}
+            <p>You (Player 2 / Receiver) received <strong>{{ offer }}</strong> from the dictator.</p>
+        {% else %}
+            <p>You (Player 3 / Punisher) decided {% if was_punished %}TO PUNISH{% else %}NOT to punish{% endif %} the dictator.</p>
+        {% endif %}
+        
+    </div>
+</div>
+
+{{ next_button }}
+
+{{ endblock }}

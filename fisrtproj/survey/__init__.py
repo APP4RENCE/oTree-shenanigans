@@ -42,6 +42,12 @@ class Player(BasePlayer):
         how many days would it take for the patch to cover half of the lake?
         '''
     )
+    crt_sleep = models.IntegerField(
+        label='''
+        How many days can you go
+        without any sleep?
+        '''
+    )
 
 
 # FUNCTIONS
